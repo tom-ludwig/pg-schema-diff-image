@@ -1,16 +1,18 @@
 # pg-schema-diff-image
 
+[![Build and Push Docker Image](https://github.com/tom-ludwig/pg-schema-diff-image/actions/workflows/build-and-publish.yml/badge.svg)](https://github.com/tom-ludwig/pg-schema-diff-image/actions/workflows/build-and-publish.yml)
+
 A lightweight, multi-architecture Docker image for `stripe/pg-schema-diff`.
 
 This image packages the tool into a Debian Slim container, ready for use in CI/CD pipelines and Kubernetes Hooks.
 
 ## Image Details
 
-Base Image: debian:bookworm-slim (Includes CA Certificates for SSL/TLS)
+Base Image: debian:trixie-slim (Includes CA Certificates for SSL/TLS)
 
 Architectures: `linux/amd64`, `linux/arm64`
 
-Registry: ghcr.io/tom-ludwig/pg-schema-diff-image
+Registry: `ghcr.io/tom-ludwig/pg-schema-diff-image`
 
 ## Usage
 
@@ -20,7 +22,7 @@ Registry: ghcr.io/tom-ludwig/pg-schema-diff-image
 ```bash
 docker run --rm \
  -v $(pwd)/schema:/schema \
- ghcr.io/<your-username>/<repo-name>:latest \
+ ghcr.io/tom-ludwig/pg-schema-diff-image:latest \
  apply \
  --from-dsn "postgres://user:pass@localhost:5432/dbname" \
  --to-dir "/schema" \
